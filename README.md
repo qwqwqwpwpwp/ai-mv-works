@@ -44,7 +44,7 @@ See [`skills/still-frame-mv/SKILL.md`](skills/still-frame-mv/SKILL.md) for the f
 
 Each tool lives in its own repository:
 
-- [codex-image](https://github.com/Zy1an114514/codex-image): generate an image with the Codex CLI; older versions are kept as `_vN`
-- [contact-sheet](https://github.com/Zy1an114514/contact-sheet): tile stills into a labeled contact sheet
-- [title-card](https://github.com/Zy1an114514/title-card): typeset a title onto a text-free still to make a cover
-- [flash-scan](https://github.com/Zy1an114514/flash-scan): rough photosensitivity (flash) check for videos
+- [codex-image](https://github.com/qwqwqwpwpwp/codex-image): generate an image with the Codex CLI; older versions are kept as `_vN`
+- [contact-sheet](https://github.com/qwqwqwpwpwp/contact-sheet): tile stills into a labeled contact sheet
+- [title-card](https://github.com/qwqwqwpwpwp/title-card): typeset a title onto a text-free still to make a cover
+- [flash-scan](https://github.com/qwqwqwpwpwp/flash-scan): rough photosensitivity (flash) check for videos

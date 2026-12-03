@@ -47,8 +47,8 @@ flowchart LR
 ##  通用小工具
 
 
-- [codex-image](https://github.com/Zy1an114514/codex-image)：用 Codex CLI 生图，旧图自动保留为 `_vN`
-- [contact-sheet](https://github.com/Zy1an114514/contact-sheet)：把静帧拼成带编号的缩略图总览
-- [title-card](https://github.com/Zy1an114514/title-card)：在无字静帧上排片名，做成封面
-- [flash-scan](https://github.com/Zy1an114514/flash-scan)：光敏粗筛
+- [codex-image](https://github.com/qwqwqwpwpwp/codex-image)：用 Codex CLI 生图，旧图自动保留为 `_vN`
+- [contact-sheet](https://github.com/qwqwqwpwpwp/contact-sheet)：把静帧拼成带编号的缩略图总览
+- [title-card](https://github.com/qwqwqwpwpwp/title-card)：在无字静帧上排片名，做成封面
+- [flash-scan](https://github.com/qwqwqwpwpwp/flash-scan)：光敏粗筛
 

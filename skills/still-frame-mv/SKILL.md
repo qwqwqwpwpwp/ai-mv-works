@@ -38,9 +38,9 @@ description: 用「AI 静帧 + 运镜 + 程序化特效」做动漫 MV（不用�
 - 难画的动作换表达：远景背影、只拍结果、手出画。
 - **左右镜像是头号问题**：侧脸和背影统一朝一个方向，并在提示词里写明饰品在哪一侧可见。出图后先查饰品和护腕在哪一侧，反了就整张水平翻转，原图留 `_vN`。
 - **安全拦截**：「拉弓搭箭」「箭在弦上」这类近景可能被判为暴力而拒绝生成。改成「指尖搭在弦上、没有箭」「远景剪影」。
-- 每批生完拼缩略图（[contact_sheet](https://github.com/Zy1an114514/contact-sheet)），逐张查：脸、发色、饰品数量和位置、服装版本、手指、道具结构，有没有多出来的人或可读文字。
+- 每批生完拼缩略图（[contact_sheet](https://github.com/qwqwqwpwpwp/contact-sheet)），逐张查：脸、发色、饰品数量和位置、服装版本、手指、道具结构，有没有多出来的人或可读文字。
 - 同一个镜头连续两次修不好，就换构图，别硬修。
-- 工具：[codex_image](https://github.com/Zy1an114514/codex-image)（Codex CLI 生图，旧图自动改名保留）。
+- 工具：[codex_image](https://github.com/qwqwqwpwpwp/codex-image)（Codex CLI 生图，旧图自动改名保留）。
 
 ## 4. 合成
 - **逐帧合成**：Python + Pillow/numpy 算每一帧，原始 RGB 用管道交给 ffmpeg 编码。速度慢，但每个像素都可控，能精确卡拍。
@@ -54,11 +54,11 @@ description: 用「AI 静帧 + 运镜 + 程序化特效」做动漫 MV（不用�
 1. **镜头对位**：每镜中点帧和对应静帧算相似度，全部过阈值。
 2. **黑场**：只在该黑的地方黑。
 3. **音轨**：音频流的 SHA-256 与上一版一致，确保没被重新编码或错位。
-4. **光敏**：[flash_scan](https://github.com/Zy1an114514/flash-scan) 扫描，任意 1 秒内大幅亮度或大面积红色跳变不超过 3 次。改特效后，事件列表要与基线对比。
+4. **光敏**：[flash_scan](https://github.com/qwqwqwpwpwp/flash-scan) 扫描，任意 1 秒内大幅亮度或大面积红色跳变不超过 3 次。改特效后，事件列表要与基线对比。
 5. 旧版本成片改名留档（`draft_before_xxx.mp4`），发布后再清理。
 
 ## 6. 封面与发布
 - 封面静帧单独生成（`C1…`），**画面不带字**，预留标题空位。
-- 标题用 [title_card](https://github.com/Zy1an114514/title-card) 叠加：主标题金色渐变；一道箭痕切开字形；点题字暗红并做红蓝错位；副标题拉开字距；周围撒余烬。
+- 标题用 [title_card](https://github.com/qwqwqwpwpwp/title-card) 叠加：主标题金色渐变；一道箭痕切开字形；点题字暗红并做红蓝错位；副标题拉开字距；周围撒余烬。
 - 发布前过一遍：分镜页 / 成片 / 封面 / 简介里有没有歌词原文和个人信息。
 

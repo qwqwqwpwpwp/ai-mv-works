@@ -1,9 +1,4 @@
-<p align="center">
-  <img src="docs/assets/banner.jpg" alt="AI MV Works" width="100%">
-</p>
-
-<p align="center">
-  <b>静帧 × 运镜 × WebGL</b> —— 用 AI 静帧逐帧合成的动漫 MV 作品集，附可复用的工具和流程
+  <b>静帧 × 运镜 × WebGL</b> —— 用 AI 静帧逐帧合成的动漫 MV 作品，附可复用的工具和流程
 </p>
 
 <p align="center">

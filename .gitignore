@@ -1,0 +1,27 @@
+# 媒体和大文件不进仓库（作品展示图放在 works/*/gallery，手动压缩后再加）
+*.mp4
+*.mov
+*.m4a
+*.mp3
+*.wav
+*.flac
+*.lrc
+*.ass
+*.srt
+out/
+stills/
+素材/
+lyrics/
+subs/
+.tmp/
+*.log
+.*.log
+
+# Python / Node
+__pycache__/
+*.pyc
+node_modules/
+
+# 本机配置
+.env
+.claude/settings.local.json

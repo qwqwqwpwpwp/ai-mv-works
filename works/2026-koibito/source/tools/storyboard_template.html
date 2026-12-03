@@ -1,0 +1,283 @@
+<title>射杀恋人之日 分镜</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: 夜色胶片分镜本——顶部是整首歌的时间轴（按幕上色），下面按幕分组的镜头卡，左图右文。单一深色基调，刻意不做浅色版。 */
+:root {
+  color-scheme: dark;
+  --night: #0c111d;
+  --panel: #141b2b;
+  --panel-2: #1b2438;
+  --line: #2a3550;
+  --fg: #e7eaf2;
+  --muted: #8f98ad;
+  --ember: #ec6a35;      /* 她的发色 */
+  --flame: #86b6ff;      /* 苍蓝火焰 */
+  --blood: #b8323f;
+  --display: "Shippori Mincho", "Noto Serif JP", "Songti SC", serif;
+  --body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+body { background: var(--night); color: var(--fg); font-family: var(--body); line-height: 1.6; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 40px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 40px; }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* header */
+.head { display: grid; gap: 14px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; color: var(--flame); text-transform: uppercase; }
+.head h1 { font-family: var(--display); font-weight: 800; font-size: clamp(32px, 6vw, 60px); line-height: 1.1; letter-spacing: .02em; }
+.head h1 small { display: block; font-size: .42em; font-weight: 600; color: var(--muted); letter-spacing: .08em; margin-top: 6px; }
+.logline { max-width: 62ch; font-size: 16px; color: var(--fg); }
+.logline b { color: var(--ember); font-weight: 600; }
+.stats { display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 13px; color: var(--muted); }
+.stats strong { font-family: var(--mono); font-size: 20px; color: var(--fg); margin-right: 6px; font-weight: 600; }
+
+/* timeline */
+.tl { display: grid; gap: 8px; }
+.tl-bar { position: relative; height: 46px; border-radius: 6px; overflow: hidden; background: var(--panel); }
+.tl-sec { position: absolute; top: 0; bottom: 0; border-right: 1px solid var(--night); }
+.tl-shot { position: absolute; top: 0; bottom: 0; border: 0; padding: 0; background: transparent; cursor: pointer; border-right: 1px solid rgba(12,17,29,.55); }
+.tl-shot:hover, .tl-shot:focus-visible { background: rgba(255,255,255,.22); outline: none; }
+.tl-axis { position: relative; height: 16px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.tl-axis span { position: absolute; transform: translateX(-50%); }
+.tl-axis span:first-child { transform: none; }
+.tl-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--muted); }
+.tl-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+
+/* intro panels */
+.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.panel h3 { font-size: 14px; color: var(--flame); font-weight: 700; letter-spacing: .04em; }
+.panel p, .panel li { font-size: 13.5px; color: var(--fg); margin: 0; }
+.panel ol, .panel ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.sheet img { border-radius: 6px; border: 1px solid var(--line); }
+.sheet .empty { aspect-ratio: 16/9; display: grid; place-items: center; border: 1px dashed var(--line); border-radius: 6px; color: var(--muted); font-size: 13px; text-align: center; padding: 12px; }
+
+/* filters */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--night); padding-block: 10px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--night); }
+.chip { font: 500 13px var(--body); color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.chip[aria-pressed="true"] { color: var(--night); background: var(--ember); border-color: var(--ember); }
+.chip:focus-visible, .copy:focus-visible, summary:focus-visible { outline: 2px solid var(--flame); outline-offset: 2px; }
+
+/* acts */
+.act { display: grid; gap: 14px; }
+.act-head { display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.act-head h2 { font-family: var(--display); font-weight: 600; font-size: 24px; }
+.act-head .range { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.act-head .swatch { width: 14px; height: 14px; border-radius: 3px; flex: none; align-self: center; }
+
+.shot { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; scroll-margin-top: 70px; }
+.shot.flash { border-color: var(--ember); }
+.frame { position: relative; aspect-ratio: 16/9; border-radius: 6px; overflow: hidden; background: var(--panel-2); max-width: 100%; }
+.frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.frame .ph { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 4px; padding: 12px; }
+.frame .ph b { font-family: var(--display); font-size: 34px; color: var(--muted); }
+.frame .ph span { font-size: 12px; color: var(--muted); }
+.frame .tag { position: absolute; left: 8px; top: 8px; font-family: var(--mono); font-size: 11px; background: rgba(12,17,29,.78); color: var(--fg); padding: 2px 8px; border-radius: 4px; }
+.info { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.row1 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.row1 .id { font-family: var(--mono); font-weight: 600; font-size: 18px; color: var(--ember); }
+.row1 .tc { font-family: var(--mono); font-size: 13px; color: var(--fg); }
+.row1 .dur { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.cue { font-size: 13px; color: var(--flame); }
+.action { font-size: 15px; }
+.meta { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; font-size: 13px; margin: 0; }
+.meta dt { color: var(--muted); }
+.meta dd { margin: 0; min-width: 0; }
+.risk { color: #f0b48f; }
+details { border-top: 1px solid var(--line); padding-top: 8px; }
+summary { cursor: pointer; font-size: 13px; color: var(--muted); }
+.prompt-box { position: relative; margin-top: 8px; }
+pre { margin: 0; white-space: pre-wrap; word-break: break-word; font: 12px/1.6 var(--mono); background: var(--night); border: 1px solid var(--line); border-radius: 6px; padding: 12px 12px 40px; max-height: 260px; overflow: auto; }
+.copy { position: absolute; right: 8px; bottom: 8px; font: 600 12px var(--body); background: var(--ember); color: var(--night); border: 0; border-radius: 5px; padding: 5px 12px; cursor: pointer; }
+.anim { font-size: 12.5px; color: var(--muted); }
+.reuse { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; padding: 8px 16px; border: 1px dashed var(--line); border-radius: 8px; font-size: 13px; color: var(--muted); scroll-margin-top: 70px; }
+.reuse .id { font-family: var(--mono); color: var(--fg); }
+.covers { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+footer { font-size: 12px; color: var(--muted); }
+
+@media (max-width: 760px) { .shot { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: no-preference) { .shot { transition: border-color .4s; } }
+</style>
+
+<div class="wrap">
+  <header class="head">
+    <div class="eyebrow">Sound Horizon · 4:01.7 · ≈123 BPM · 静帧版分镜</div>
+    <h1>恋人を射ち堕とした日<small>射杀恋人之日 · AI 动画 MV</small></h1>
+    <p class="logline">她用银箭射杀了因诅咒化为魔物的恋人，那是两人相遇时就许下的约定。失去他之后，她用最后一支白箭射落了自己，雪地上开出了她发间那朵<b>橙色星芒花</b>。<br>「他」全程不出镜：只有一条深蓝围巾、一团看不清形体的黑红火焰，和镜头本身——观众就是被射落的那个人。</p>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <section class="tl" aria-label="全曲时间轴">
+    <div class="tl-bar" id="tlbar"></div>
+    <div class="tl-axis" id="tlaxis"></div>
+    <div class="tl-legend" id="legend"></div>
+  </section>
+
+  <section class="panels">
+    <div class="panel sheet">
+      <h3>角色设定图</h3>
+      <div id="sheet"></div>
+      <p>每张静帧都附这张图。锚定句见 <span class="mono">01-角色圣经.md</span>。</p>
+    </div>
+    <div class="panel">
+      <h3>剪辑规范（参考视频 43541924510）</h3>
+      <ul>
+        <li><b>片头</b>：4.125 秒闪光警告卡，紧接书本第一帧（= 音乐第一个音，歌曲 0.875 秒）；歌曲和字幕整体后移 3.25 秒。</li>
+        <li><b>章节页</b>：K1–K3 是古书内页的金色线稿，线条「被画出来」，再叠化进下一镜。</li>
+        <li><b>转场</b>：<span id="trans-count"></span>安静段落叠化，副歌、战斗、终章踩拍硬切。</li>
+        <li><b>动画</b>：每段 3–5 秒，只动头发、披风、雪、火星、光，加慢推；人物最多一个小动作。</li>
+        <li><b>字幕</b>：底部双语小字；4 句放大到画面留白处（<span class="mono">subs\lyrics.ass</span>）。</li>
+      </ul>
+    </div>
+    <div class="panel sheet">
+      <h3>片头警告卡</h3>
+      <div id="warn"></div>
+    </div>
+    <div class="panel">
+      <h3>反馈格式</h3>
+      <ul>
+        <li><b>镜号或时间点 + 截图 + 具体问题</b>，例如「S20：拉弓的手指数不对」。</li>
+        <li>Claude先说原因，再检查同类镜头一起改。</li>
+        <li>同一镜连续两次修不好，就换构图、换表达方式，或者改用静帧。</li>
+      </ul>
+    </div>
+  </section>
+
+  <nav class="filters" aria-label="筛选">
+    <button class="chip" type="button" id="f-all" data-f="all" aria-pressed="true">全部</button>
+    <button class="chip" type="button" id="f-her" data-f="her" aria-pressed="false">她出镜</button>
+    <button class="chip" type="button" id="f-empty" data-f="empty" aria-pressed="false">空镜 / 物件</button>
+    <button class="chip" type="button" id="f-todo" data-f="todo" aria-pressed="false">还没出图</button>
+  </nav>
+
+  <main id="acts" style="display:grid;gap:40px"></main>
+
+  <section class="act">
+    <div class="act-head"><h2>封面</h2><span class="range">缩略图也要看得清</span></div>
+    <div class="covers" id="covers"></div>
+  </section>
+
+  <footer>数据来自 <span class="mono">tools/shots.py</span>，由 <span class="mono">tools/render.py</span> 生成。改分镜请改数据文件后重新生成，不要手改本页。</footer>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const SEC_COLORS = ["#6f9fe8", "#41679e", "#8c3446", "#c7353b", "#c99a4b", "#34548a", "#9aa3b5", "#ece3c4", "linear-gradient(90deg,#6aa8ff,#c7303f,#d8dde6,#1d1d22,#8a5cc8,#e0b23c,#ffffff,#ec6a35)", "#d9bb7e"];
+const has = new Set(DATA.stills);
+const el = (tag, attrs = {}, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === "class") n.className = v; else if (k === "text") n.textContent = v; else n.setAttribute(k, v); } for (const c of kids) if (c != null) n.append(c); return n; };
+const pct = t => (t / DATA.duration * 100) + "%";
+const fmt = t => `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+
+// stats
+const prompted = DATA.shots.filter(s => s.prompt && !s.reuse);
+const done = prompted.filter(s => has.has(s.id)).length;
+document.getElementById("stats").append(
+  el("span", {}, el("strong", { text: DATA.shots.length }), "个剪辑镜头"),
+  el("span", {}, el("strong", { text: prompted.length + DATA.covers.length }), "张要生成的静帧（含封面）"),
+  el("span", {}, el("strong", { text: done }), "张已出图"),
+  el("span", {}, el("strong", { text: DATA.sections.length }), "幕"));
+
+// sheet
+const sheet = document.getElementById("sheet");
+sheet.append(DATA.sheet ? el("img", { src: "web/character_sheet.jpg", alt: "角色设定图" }) : el("div", { class: "empty", text: "设定图还没定稿" }));
+document.getElementById("warn").append(DATA.warning ? el("img", { src: "web/warning_card.jpg", alt: "片头闪光警告卡" }) : el("div", { class: "empty", text: "警告卡还没生成" }));
+{
+  const cut = DATA.shots.filter(s => !s.reuse && s.transition.includes("叠化")).length;
+  const hard = DATA.shots.filter(s => s.transition.startsWith("硬切")).length;
+  document.getElementById("trans-count").textContent = `叠化 ${cut} 处、硬切 ${hard} 处；`;
+}
+
+// timeline
+const bar = document.getElementById("tlbar");
+const starts = DATA.sections.map(name => DATA.shots.find(s => s.section === name).t0);
+DATA.sections.forEach((name, i) => {
+  const a = starts[i], b = i + 1 < starts.length ? starts[i + 1] : DATA.duration;
+  bar.append(el("div", { class: "tl-sec", style: `left:${pct(a)};width:${pct(b - a)};background:${SEC_COLORS[i]}` }));
+  document.getElementById("legend").append(el("span", {}, el("i", { style: `background:${SEC_COLORS[i]}` }), name));
+});
+DATA.shots.forEach((s, i) => {
+  const b = el("button", { class: "tl-shot", type: "button", style: `left:${pct(s.t0)};width:${pct(s.dur)}`, title: `${s.id}  ${s.start}–${s.end}  ${s.action}`, "aria-label": `跳到 ${s.id}` });
+  b.addEventListener("click", () => jump("row-" + i));
+  bar.append(b);
+});
+const axis = document.getElementById("tlaxis");
+for (let t = 0; t <= DATA.duration; t += 30) axis.append(el("span", { style: `left:${pct(t)}`, text: fmt(t) }));
+
+function jump(id) {
+  const n = document.getElementById(id); if (!n) return;
+  if (n.hidden) setFilter("all");
+  n.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  n.classList.add("flash"); setTimeout(() => n.classList.remove("flash"), 1400);
+}
+
+// copy
+function copyBtn(text, pre) {
+  const b = el("button", { class: "copy", type: "button", text: "复制" });
+  b.addEventListener("click", () => {
+    const ok = () => { b.textContent = "已复制"; setTimeout(() => b.textContent = "复制", 1500); };
+    const fallback = () => { const r = document.createRange(); r.selectNodeContents(pre); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = "已选中，按 Ctrl+C"; };
+    try { navigator.clipboard.writeText(text).then(ok, fallback); } catch (e) { fallback(); }
+  });
+  return b;
+}
+function promptBlock(text, open) {
+  const pre = el("pre", { text });
+  const d = el("details", {}, el("summary", { text: "静帧提示词（英文，附设定图一起发给 Codex）" }), el("div", { class: "prompt-box" }, pre, copyBtn(text, pre)));
+  if (open) d.open = true;
+  return d;
+}
+
+// acts
+const acts = document.getElementById("acts");
+DATA.sections.forEach((name, si) => {
+  const shots = DATA.shots.map((s, i) => [s, i]).filter(([s]) => s.section === name);
+  const a = starts[si], b = si + 1 < starts.length ? starts[si + 1] : DATA.duration;
+  const box = el("section", { class: "act" }, el("div", { class: "act-head" }, el("span", { class: "swatch", style: `background:${SEC_COLORS[si]}` }), el("h2", { text: name }), el("span", { class: "range", text: `${fmt(a)}–${fmt(b)} · ${shots.length} 镜` })));
+  for (const [s, i] of shots) {
+    if (s.reuse) {
+      box.append(el("div", { class: "reuse", id: "row-" + i, "data-kind": "her", "data-done": has.has(s.id) ? "1" : "0" },
+        el("span", { class: "id", text: `${s.id} 复用` }), el("span", { class: "mono", text: `${s.start}–${s.end}` }), el("span", { text: s.lyric }), el("span", { text: `${s.size} · ${s.action}` })));
+      continue;
+    }
+    const frame = el("div", { class: "frame" });
+    if (has.has(s.id)) frame.append(el("img", { src: `web/${s.id}.jpg`, alt: `${s.id} 静帧`, loading: "lazy" }));
+    else frame.append(el("div", { class: "ph" }, el("b", { text: s.id }), el("span", { text: s.prompt ? `${s.size} · 待出图` : s.size })));
+    frame.append(el("span", { class: "tag", text: s.id.startsWith("K") ? "章节页" : s.outfit === "-" ? "空镜" : `服装 ${s.outfit}` }));
+    const meta = el("dl", { class: "meta" });
+    for (const [k, v, c] of [["景别", s.size], ["运镜", s.camera], ["情绪", s.mood], ["转场", s.transition], ["风险", s.risk, "risk"]]) meta.append(el("dt", { text: k }), el("dd", c ? { class: c, text: v } : { text: v }));
+    const info = el("div", { class: "info" },
+      el("div", { class: "row1" }, el("span", { class: "id", text: s.id }), el("span", { class: "tc", text: `${s.start} – ${s.end}` }), el("span", { class: "dur", text: `${s.dur.toFixed(1)} s` })),
+      el("div", { class: "cue", text: s.lyric }),
+      el("div", { class: "action", text: s.action }),
+      meta,
+      s.prompt ? promptBlock(s.prompt, false) : null,
+      s.anim ? el("div", { class: "anim", text: "动画（下一轮）：" + s.anim }) : null);
+    box.append(el("article", { class: "shot", id: "row-" + i, "data-kind": s.outfit === "-" ? "empty" : "her", "data-done": (has.has(s.id) || !s.prompt) ? "1" : "0" }, frame, info));
+  }
+  acts.append(box);
+});
+
+// covers
+const covers = document.getElementById("covers");
+for (const c of DATA.covers) {
+  const frame = el("div", { class: "frame" });
+  if (has.has(c.id)) frame.append(el("img", { src: `web/${c.id}.jpg`, alt: c.title, loading: "lazy" }));
+  else frame.append(el("div", { class: "ph" }, el("b", { text: c.id }), el("span", { text: "待出图" })));
+  covers.append(el("div", { class: "panel" }, frame, el("h3", { text: c.title }), promptBlock(c.prompt, false)));
+}
+
+// filters
+function setFilter(f) {
+  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.f === f)));
+  document.querySelectorAll("[id^=row-]").forEach(n => {
+    n.hidden = !(f === "all" || (f === "her" && n.dataset.kind === "her") || (f === "empty" && n.dataset.kind === "empty") || (f === "todo" && n.dataset.done === "0"));
+  });
+  document.querySelectorAll(".act").forEach(a => { const rows = a.querySelectorAll("[id^=row-]"); if (rows.length) a.hidden = [...rows].every(r => r.hidden); });
+}
+document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => setFilter(c.dataset.f)));
+</script>

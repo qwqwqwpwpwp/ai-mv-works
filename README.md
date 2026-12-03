@@ -40,7 +40,7 @@
 
 | 目录 | 内容 |
 |---|---|
-| [`works/`](works/) | 每部作品一个文件夹：封面、分镜缩略图、制作笔记、完整的工程脚本（已脱敏，不含音频和歌词） |
+| [`works/`](works/) | 每部作品的美术集：封面、分幕静帧、封面候选 |
 | [`toolkit/`](toolkit/) | 与作品无关的通用小工具：Codex 生图、缩略图总览、片名封面、光敏扫描 |
 | [`skills/`](skills/) | Claude Code 的 skill：[`still-frame-mv`](skills/still-frame-mv/SKILL.md)，整套做法写成 AI 能照着执行的流程 |
 | [`templates/`](templates/) | 新作品开工用的模板：`AGENTS.md`、角色圣经、分镜数据 |
@@ -80,7 +80,7 @@ python -I toolkit/flash_scan.py draft.mp4
 
 ## 📜 版权与许可
 
-- **代码**（`toolkit/`、`works/*/source/` 里的脚本和着色器）：[MIT](LICENSE)。
+- **代码**（`toolkit/` 里的脚本）：[MIT](LICENSE)。
 - **图片**（静帧、封面、横幅）：AI 生成，仅作作品展示，不在 MIT 授权范围内。转载请注明出处。
 - 同人作品。原曲版权归原作者所有，本仓库**不包含音频、歌词和成片视频**。
 - 角色形象是二创，致谢见各作品页。

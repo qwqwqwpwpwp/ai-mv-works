@@ -23,7 +23,6 @@
 | 目录 | 内容 |
 |---|---|
 | [`works/`](works/) | 每部作品的美术集：封面、分幕静帧、封面候选 |
-| [`toolkit/`](toolkit/) | 与作品无关的通用小工具：Codex 生图、缩略图总览、片名封面、光敏扫描 |
 | [`skills/`](skills/) | Claude Code 的 skill：[`still-frame-mv`](skills/still-frame-mv/SKILL.md)，整套做法写成 AI 能照着执行的流程 |
 | [`templates/`](templates/) | 新作品开工用的模板：`AGENTS.md`、角色圣经、分镜数据 |
 
@@ -43,17 +42,13 @@ flowchart LR
 
 详细流程见 [`skills/still-frame-mv/SKILL.md`](skills/still-frame-mv/SKILL.md)。
 
-##  快速试用工具
+##  通用小工具
 
-```powershell
-# 拼缩略图总览
-python -I toolkit/contact_sheet.py sheet.jpg --dir stills --cols 4 S01 S02 S03 S04
-# 在无字静帧上排片名
-python -I toolkit/title_card.py still.png cover.jpg --title 恋人を射ち堕とした日 --subtitle 射杀恋人之日 --accent 堕 --mode v
-# 光敏粗筛
-python -I toolkit/flash_scan.py draft.mp4
-```
+每个工具单独一个仓库：
 
-依赖：Python 3.11+、Pillow、numpy、ffmpeg
+- [codex-image](https://github.com/Zy1an114514/codex-image)：用 Codex CLI 生图，旧图自动保留为 `_vN`
+- [contact-sheet](https://github.com/Zy1an114514/contact-sheet)：把静帧拼成带编号的缩略图总览
+- [title-card](https://github.com/Zy1an114514/title-card)：在无字静帧上排片名，做成封面
+- [flash-scan](https://github.com/Zy1an114514/flash-scan)：光敏粗筛
 
 致谢见各作品页。

@@ -44,11 +44,9 @@ flowchart LR
 
 ##  通用小工具
 
-每个工具单独一个仓库：
 
 - [codex-image](https://github.com/Zy1an114514/codex-image)：用 Codex CLI 生图，旧图自动保留为 `_vN`
 - [contact-sheet](https://github.com/Zy1an114514/contact-sheet)：把静帧拼成带编号的缩略图总览
 - [title-card](https://github.com/Zy1an114514/title-card)：在无字静帧上排片名，做成封面
 - [flash-scan](https://github.com/Zy1an114514/flash-scan)：光敏粗筛
 
-致谢见各作品页。
